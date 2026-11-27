@@ -39,18 +39,12 @@ dependencies {
 
     compileOnly("com.github.GTNewHorizons:Baubles-Expanded:2.2.21-GTNH:dev")
 
-    // Dep Ensurer serves the original Aether assets. -PdepEnsurerDir=../DepEnsurer builds against a local checkout
-    // (after ./gradlew build there) instead of the published version.
-    def depEnsurerVersion = "0.0.1"
+    // Dep Ensurer serves the original Aether assets, declared in gradle.properties (depensurer.*). Dev runs need it;
+    // -PdepEnsurerDir=../DepEnsurer uses a local build instead of the published version.
+    def depEnsurerVersion = project.property("depensurer.version")
     if (project.hasProperty("depEnsurerDir")) {
-        def libs = file("${project.property('depEnsurerDir')}/build/libs")
-        def api = files("${libs}/+depensurer-${depEnsurerVersion}-api.jar")
-        compileOnly(api)
-        annotationProcessor(api)
-        runtimeOnlyNonPublishable(files("${libs}/+depensurer-${depEnsurerVersion}-dev.jar"))
+        runtimeOnlyNonPublishable(files("${project.property('depEnsurerDir')}/build/libs/+depensurer-${depEnsurerVersion}-dev.jar"))
     } else {
-        compileOnly("industries.angelic.depensurer:DepEnsurer:${depEnsurerVersion}:api")
-        annotationProcessor("industries.angelic.depensurer:DepEnsurer:${depEnsurerVersion}:api")
         runtimeOnlyNonPublishable("industries.angelic.depensurer:DepEnsurer:${depEnsurerVersion}:dev")
     }
 }
