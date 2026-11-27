@@ -172,7 +172,9 @@ public class BlockAetherLeaves extends BlockLeaves {
 	@SideOnly(Side.CLIENT)
 	public void registerBlockIcons(IIconRegister reg) {
 		field_150129_M[0] = new IIcon[] {reg.registerIcon(getTextureName())};
-		field_150129_M[1] = new IIcon[] {reg.registerIcon(getTextureName() + "_opaque")};
+		// The Aether II's own leaves name their opaque texture _Opaque
+		String opaque = getTextureName().startsWith("aetherii:") ? "_Opaque" : "_opaque";
+		field_150129_M[1] = new IIcon[] {reg.registerIcon(getTextureName() + opaque)};
 
 	}
 

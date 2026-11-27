@@ -338,7 +338,7 @@ public class ItemsAether {
 
 	public static void initialization() {
 		skyroot_stick = register("skyroot_stick", new ItemAether(AetherCreativeTabs.material).setTextureName(Aether.find("skyroot_stick")));
-        skyroot_door_item = register("skyroot_door_item", new ItemBlockAetherDoor().setTextureName(Aether.findII("skyroot Door")));
+        skyroot_door_item = register("skyroot_door_item", new ItemBlockAetherDoor().setTextureName(Aether.findII("Skyroot Door")));
 		zanite_gemstone = register("zanite_gemstone", new ItemAether(AetherCreativeTabs.material).setTextureName(Aether.find("misc/zanite_gemstone")));
 		zanite_nugget = register("zanite_nugget", new ItemAether(AetherCreativeTabs.material).setTextureName(Aether.find("misc/zanite_nugget")));
 		ambrosium_shard = register("ambrosium_shard", new ItemAmbrosiumShard().setTextureName(Aether.find("misc/ambrosium_shard")));

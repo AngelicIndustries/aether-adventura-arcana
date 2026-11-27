@@ -18,7 +18,7 @@ import com.gildedgames.the_aether.Aether;
 @SideOnly(Side.CLIENT)
 public class CrystalDragonRenderer extends RenderLiving {
     private static final ResourceLocation genesisDragonExplodingTextures = Aether.locate("textures/entities/crystal_dragon/crystal_dragon_exploding.png");
-    private static final ResourceLocation genesisDragonCrystalBeamTextures = Aether.locate("textures/entities/crystal_dragon/genesis_endercrystal_beam.png");
+    private static final ResourceLocation genesisDragonCrystalBeamTextures = Aether.locate("textures/bosses/genesis_dragon/genesis_endercrystal_beam.png");
     private static final ResourceLocation genesisDragonEyesTextures = Aether.locate("textures/entities/crystal_dragon/crystal_dragon_eyes.png");
     private static final ResourceLocation genesisDragonTextures = Aether.locate("textures/entities/crystal_dragon/crystal_dragon.png");
     protected CrystalDragonModel modelDragon;

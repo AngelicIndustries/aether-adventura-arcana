@@ -203,7 +203,6 @@ public class BlockAuraliteCluster extends BlockAuralite implements ISubBlocksBlo
 			icons[0] = iconRegister.registerIcon("aether_legacy:auralite_large_bud");
 			icons[1] = iconRegister.registerIcon("aether_legacy:auralite_cluster");
 		}
-		super.registerBlockIcons(iconRegister);
 	}
 
 	@SideOnly(Side.CLIENT)

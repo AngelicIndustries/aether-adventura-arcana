@@ -184,7 +184,6 @@ public class BlockAceninumCluster extends Block implements ISubBlocksBlock {
 		if(type == 0) {
 			icons[0] = iconRegister.registerIcon("aether_legacy:aceninum_cluster");
 		}
-		super.registerBlockIcons(iconRegister);
 	}
 
 	@SideOnly(Side.CLIENT)
