@@ -38,4 +38,19 @@ dependencies {
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.7.69-GTNH:dev")
 
     compileOnly("com.github.GTNewHorizons:Baubles-Expanded:2.2.21-GTNH:dev")
+
+    // Dep Ensurer serves the original Aether assets. -PdepEnsurerDir=../DepEnsurer builds against a local checkout
+    // (after ./gradlew build there) instead of the published version.
+    def depEnsurerVersion = "0.0.1"
+    if (project.hasProperty("depEnsurerDir")) {
+        def libs = file("${project.property('depEnsurerDir')}/build/libs")
+        def api = files("${libs}/+depensurer-${depEnsurerVersion}-api.jar")
+        compileOnly(api)
+        annotationProcessor(api)
+        runtimeOnlyNonPublishable(files("${libs}/+depensurer-${depEnsurerVersion}-dev.jar"))
+    } else {
+        compileOnly("industries.angelic.depensurer:DepEnsurer:${depEnsurerVersion}:api")
+        annotationProcessor("industries.angelic.depensurer:DepEnsurer:${depEnsurerVersion}:api")
+        runtimeOnlyNonPublishable("industries.angelic.depensurer:DepEnsurer:${depEnsurerVersion}:dev")
+    }
 }

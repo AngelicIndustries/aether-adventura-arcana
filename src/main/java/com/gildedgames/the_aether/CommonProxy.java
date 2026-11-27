@@ -4,11 +4,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import com.gildedgames.the_aether.vrl.ForgetTheOtherMethodsThisIsWhereTheMagicHappens;
-import java.io.File;
 import java.util.Random;
 import cpw.mods.fml.common.FMLCommonHandler;
-import cpw.mods.fml.relauncher.Side;
 
 public class CommonProxy {
 
@@ -54,41 +51,5 @@ public class CommonProxy {
     // GameRegistry." (Remove if not needed)
     public void preInit(FMLPreInitializationEvent event) {
 		AetherConfig.init(event.getModConfigurationDirectory());
-		Side side = FMLCommonHandler.instance().getEffectiveSide();
-        if(AetherConfig.shouldRefetch() && side.isClient()) {
-
-        	if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("https://mediafilez.forgecdn.net/files/2273/367/aether-1.7.10-1.6.jar")) {}
-			else if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("https://web.archive.org/web/20240124165801if_/https://mediafilez.forgecdn.net/files/2273/367/aether-1.7.10-1.6.jar")) {}
-        	else if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("http://mediafilez.forgecdn.net/files/2273/367/aether-1.7.10-1.6.jar")) {}
-			else if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("http://web.archive.org/web/20240124165801if_/https://mediafilez.forgecdn.net/files/2273/367/aether-1.7.10-1.6.jar")) {}
-
-        	ForgetTheOtherMethodsThisIsWhereTheMagicHappens.renameThingy();
-
-        	if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("https://cdn.modrinth.com/data/YhmgMVyu/versions/4NuI8eHN/aether-1.7.10-v1.1.2.3.jar")) {}
-        	else if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("https://mediafilez.forgecdn.net/files/5028/330/aether-1.7.10-v1.1.2.3.jar")) {}
-        	else if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("http://cdn.modrinth.com/data/YhmgMVyu/versions/4NuI8eHN/aether-1.7.10-v1.1.2.3.jar")) {}
-        	else if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("http://mediafilez.forgecdn.net/files/5028/330/aether-1.7.10-v1.1.2.3.jar")) {}
-        	else if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("https://web.archive.org/web/20240126131524if_/https://mediafilez.forgecdn.net/files/5028/330/aether-1.7.10-v1.1.2.3.jar")) {}
-        	else if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("https://web.archive.org/web/20240229181232if_/https://cdn.modrinth.com/data/YhmgMVyu/versions/4NuI8eHN/aether-1.7.10-v1.1.2.3.jar")) {}
-        	else if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("http://web.archive.org/web/20240126131524if_/https://mediafilez.forgecdn.net/files/5028/330/aether-1.7.10-v1.1.2.3.jar")) {}
-        	else if(ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("http://web.archive.org/web/20240229181232if_/https://cdn.modrinth.com/data/YhmgMVyu/versions/4NuI8eHN/aether-1.7.10-v1.1.2.3.jar")) {}
-
-
-			// We need a good static link for aether II 1.7.10. We can probably get everything we need from github auto-zip links, the source should still have the assets.
-			// This is good because it'll be easy to get every asset for every version (including unreleased versions), but the downside is I'd need to make sure
-			// assets are unzipped into instanced locations.
-			// Do we want the b1.7.3 version too?
-        	//ForgetTheOtherMethodsThisIsWhereTheMagicHappens.download("https://static.planetminecraft.com/files/resource_media/mod/1509/aetheriilauncher-unzipandrun8190225.zip");
-			System.out.println("Fetching aether assets complete");
-
-			File modName = ForgetTheOtherMethodsThisIsWhereTheMagicHappens.getJarName();
-			try {
-	            ForgetTheOtherMethodsThisIsWhereTheMagicHappens.updateJar(modName);
-	        } catch (Exception e) {
-	            e.printStackTrace(); // Example: Printing the stack trace
-	        }
-
-			AetherConfig.fetched();//make sure this is last
-		}
     }
 }

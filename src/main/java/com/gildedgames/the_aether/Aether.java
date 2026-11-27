@@ -28,11 +28,46 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
+import industries.angelic.depensurer.api.CurseForgeFile;
+import industries.angelic.depensurer.api.EnsureDep;
+import industries.angelic.depensurer.api.ModrinthFile;
 import net.minecraftforge.common.MinecraftForge;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = Aether.MOD_ID, version = "v1.2")
+@Mod(modid = Aether.MOD_ID, version = "v1.2", dependencies = "required-after:depensurer")
+// The original Aether assets, from the players' own copies of the original jars. Dep Ensurer keeps those jars from
+// loading as mods and serves these files; this mod's own files override them.
+@EnsureDep(
+	id = "aether2",
+	name = "The Aether II 1.7.10-1.6",
+	file = "aether-1.7.10-1.6.jar",
+	sha1 = "e66d53196fd6eef018be095fd9f190b89d02e0c1",
+	modId = "aether",
+	versions = "[1.7.10-1.6]",
+	curseforge = @CurseForgeFile(project = 223796, slug = "aether-ii", file = 2273367),
+	urls = "https://web.archive.org/web/20240124165801if_/https://mediafilez.forgecdn.net/files/2273/367/aether-1.7.10-1.6.jar",
+	include = "assets/aether/**",
+	remap = "assets/aether/ -> assets/aetherii/")
+@EnsureDep(
+	id = "legacy",
+	name = "The Aether v1.1.2.3",
+	file = "aether-1.7.10-v1.1.2.3.jar",
+	// v1.1.2.4 and v1.1.2.5 have the same textures and sounds (only translations differ), so CurseForge's newest
+	// 1.7.10 file of the project works too. v1.1.2.3 calls itself v1.1.2.2 in its mcmod.info.
+	sha1 = {
+		"d45466de894c24fb2c7895704509073ea97eaf69",
+		"7358043a6c3c3c2647c4a28342f7c4861897f29f",
+		"1a8423455e0dc93b548b051e18df9011c23c2fe5" },
+	modId = "aether_legacy",
+	versions = "[v1.1.2.2],[v1.1.2.4],[v1.1.2.5]",
+	modrinth = @ModrinthFile(project = "YhmgMVyu", version = "4NuI8eHN"),
+	curseforge = @CurseForgeFile(project = 255308, slug = "aether-legacy", file = 5028330),
+	urls = {
+		"https://web.archive.org/web/20240126131524if_/https://mediafilez.forgecdn.net/files/5028/330/aether-1.7.10-v1.1.2.3.jar",
+		"https://web.archive.org/web/20240229181232if_/https://cdn.modrinth.com/data/YhmgMVyu/versions/4NuI8eHN/aether-1.7.10-v1.1.2.3.jar" },
+	// Not its sounds.json: this mod has its own, and both would register
+	include = { "assets/aether_legacy/lang/**", "assets/aether_legacy/sounds/**", "assets/aether_legacy/textures/**" })
 public class Aether {
 
 	public static final String MOD_ID = "aether_legacy";

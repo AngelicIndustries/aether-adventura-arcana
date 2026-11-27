@@ -16,7 +16,7 @@ public class AetherConfig {
 	public static boolean enable_log_reporting_biomes, enable_assets_message;
 	public static boolean cloud_icon;
 	private static boolean sun_altar_multiplayer, repeat_sun_spirit_dialog, aether_start;
-	private static boolean redownloadFiles, enable_tooltips;
+	private static boolean enable_tooltips;
 
 	//World Generation
 	private static boolean christmas_content, tallgrass, seasonal_christmas;
@@ -70,8 +70,6 @@ public class AetherConfig {
 		File newFile = new File(location + "/aether" + "/AetherI.cfg");
 		config = new Configuration(newFile);
 		config.load();
-
-		redownloadFiles = config.getBoolean("refetchAssets", catMisc, true, "Re-Download assets from the Aether mods?");
 
 		christmas_content = config.get("Aether World Generation", "Christmas Content", false).getBoolean(false);
 		seasonal_christmas = config.get("Aether World Generation", "Spawns Holiday Trees during December and January automatically. Christmas Content overrides this.", true).getBoolean(true);
@@ -564,16 +562,4 @@ public class AetherConfig {
 	public static int getWhirlwindSpawnrate() {
 		return whirlwind_spawnrate;
 	}
-
-	public static boolean shouldRefetch() {
-        return redownloadFiles;
-	}
-
-	public static void fetched() {
-		System.out.println("1");
-		config.get(catMisc, "refetchAssets", true, "Re-Download assets from the Aether mods?").set(false);
-		System.out.println("2");
-        config.save();
-		System.out.println("3");
-    }
 }
