@@ -11,6 +11,7 @@ import com.gildedgames.the_aether.api.player.util.IAetherBoss;
 import com.gildedgames.the_aether.compatibility.inventory.InventoryBaubles;
 import com.gildedgames.the_aether.entities.passive.mountable.EntityParachute;
 import com.gildedgames.the_aether.inventory.InventoryAccessories;
+import com.gildedgames.the_aether.mixins.early.minecraft.AccessorEntityLivingBase_Jumping;
 import com.gildedgames.the_aether.network.packets.*;
 import com.gildedgames.the_aether.registry.achievements.AchievementsAether;
 import com.gildedgames.the_aether.items.ItemsAether;
@@ -60,7 +61,6 @@ import com.gildedgames.the_aether.player.abilities.AbilityJebShield;
 import com.gildedgames.the_aether.player.perks.util.DonatorMoaSkin;
 import com.gildedgames.the_aether.world.TeleporterAether;
 import cpw.mods.fml.common.FMLCommonHandler;
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 public class PlayerAether implements IPlayerAether {
 
@@ -132,6 +132,17 @@ public class PlayerAether implements IPlayerAether {
 		return (PlayerAether) player.getExtendedProperties("aether_legacy:player_aether");
 	}
 
+	/**
+	 * Whether the entity stands, for its wings. A client is never told whether other players stand, so their onGround
+	 * stays false there: there, whether anything is just under their feet (a client knows their height to 1/32).
+	 */
+	public static boolean isStanding(Entity entity) {
+		if (entity.onGround || entity.worldObj == null || !entity.worldObj.isRemote) {
+			return entity.onGround;
+		}
+		return !entity.worldObj.getCollidingBoundingBoxes(entity, entity.boundingBox.getOffsetBoundingBox(0.0D, -0.05D, 0.0D)).isEmpty();
+	}
+
 	@Override
 	public void init(Entity entity, World world) {
 		this.player = (EntityPlayer) entity;
@@ -195,7 +206,7 @@ public class PlayerAether implements IPlayerAether {
 			this.activateParachute();
 		}
 
-		if (!this.getEntity().onGround) {
+		if (!isStanding(this.getEntity())) {
 			this.wingSinage += 0.75F;
 		} else {
 			this.wingSinage += 0.15F;
@@ -207,7 +218,7 @@ public class PlayerAether implements IPlayerAether {
 			this.wingSinage += 0.1F;
 		}
 
-		boolean hasJumped = ReflectionHelper.getPrivateValue(EntityLivingBase.class, this.getEntity(), "isJumping", "field_70703_bu");
+		boolean hasJumped = ((AccessorEntityLivingBase_Jumping) this.getEntity()).aether_legacy$isJumping();
 		this.setJumping(hasJumped);
 		this.getEntity().worldObj.theProfiler.startSection("portal");
 

@@ -32,10 +32,10 @@ public class AetherRegistries {
 		AetherAPI.instance().register(new AetherAccessory(ItemsAether.diamond_gloves, AccessoryType.GLOVES));
 
 		if (Loader.isModLoaded("etfuturum") && AetherConfig.enable_copper_recipes) {
-		    AetherAPI.instance().register(new AetherAccessory(ItemsAether.netherite_gloves, AccessoryType.GLOVES));
+		    AetherAPI.instance().register(new AetherAccessory(ItemsAether.copper_gloves, AccessoryType.GLOVES));
 		}
 		if (Loader.isModLoaded("etfuturum") && AetherConfig.enable_netherite_recipes) {
-		    AetherAPI.instance().register(new AetherAccessory(ItemsAether.copper_gloves, AccessoryType.GLOVES));
+		    AetherAPI.instance().register(new AetherAccessory(ItemsAether.netherite_gloves, AccessoryType.GLOVES));
 		}
 
 		if (Loader.isModLoaded("netherlicious")) {

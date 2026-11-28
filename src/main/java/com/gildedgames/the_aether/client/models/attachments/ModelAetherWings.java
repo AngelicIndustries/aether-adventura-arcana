@@ -3,6 +3,7 @@ package com.gildedgames.the_aether.client.models.attachments;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
+import com.gildedgames.the_aether.player.PlayerAether;
 
 public class ModelAetherWings extends ModelBiped {
 
@@ -46,7 +47,7 @@ public class ModelAetherWings extends ModelBiped {
 
 	@Override
 	public void setRotationAngles(float f, float f1, float f2, float f3, float f4, float f5, Entity entity) {
-		this.gonRound = entity.onGround;
+		this.gonRound = PlayerAether.isStanding(entity);
 		this.wingLeft.rotateAngleY = -0.4F;
 		this.wingRight.rotateAngleY = 0.4F;
 		this.wingLeft.rotateAngleZ = -0.125F;

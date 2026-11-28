@@ -195,8 +195,9 @@ public class PlayerAetherRenderer {
         GL11.glPushMatrix();
         GL11.glColor3f(1.0F, 1.0F, 1.0F);
 
-        // Drive rotation angles for every model
+        // Drive rotation angles for every model. The wings model is shared, so it takes this player's beat first.
         modelMisc.setRotationAngles(limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, player);
+        modelWings.setWingSinage(playerAether.wingSinage);
         modelWings.setRotationAngles(limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, player);
         modelHalo.setRotationAngles(limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, player);
         modelGlow.setRotationAngles(limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale, player);
@@ -211,8 +212,8 @@ public class PlayerAetherRenderer {
             playerAether.shouldRenderCape,
             partialTicks);
 
-        GL11.glScalef(0.9375F, 0.9375F, 0.9375F);
         renderGloves(inv.getFirstStackIfWearing(AccessoryType.GLOVES), player, scale);
+        GL11.glScalef(0.9375F, 0.9375F, 0.9375F);
         renderShield(
             inv.getFirstStackIfWearing(AccessoryType.SHIELD),
             player,
@@ -239,19 +240,11 @@ public class PlayerAetherRenderer {
         }
 
         // --- Agility boot wings ---
-        // These must not rotate with the body yaw, so a small contained local
-        // correction is applied — but no outer transform is reconstructed.
+        // Placed with the body, not turned with the head as the halo is, or they slide around the legs.
         if (inv.isWearingAgilityBoots() || inv.isWearingAmplifiedAgilityBoots()) {
-            float localYaw = player.prevRotationYaw + (player.rotationYaw - player.prevRotationYaw) * partialTicks
-                - (player.prevRenderYawOffset + (player.renderYawOffset - player.prevRenderYawOffset) * partialTicks);
-
             GL11.glPushMatrix();
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-            GL11.glRotatef(localYaw, 0.0F, 1.0F, 0.0F);
-            GL11.glRotatef(headPitch, 1.0F, 0.0F, 0.0F);
             GL11.glTranslatef(0.0F, -0.121875F, 0.0F);
-            GL11.glRotatef(-headPitch, 1.0F, 0.0F, 0.0F);
-            GL11.glRotatef(-localYaw, 0.0F, 1.0F, 0.0F);
             mc.getTextureManager()
                 .bindTexture(TEXTURE_AGILITY_WINGS);
             modelAgilityBoots.renderWings(scale);
@@ -368,7 +361,8 @@ public class PlayerAetherRenderer {
             .bindTexture(cape.texture);
         GL11.glTranslatef(0.0F, 0.015625F, -0.0625F);
         GL11.glScalef(0.8F, 0.9375F, 0.234375F);
-        modelMisc.renderCloak(scale);
+        // Not renderCloak: mods that draw their own cape, such as WaveyCapes, cancel it, which took this one with it
+        modelMisc.bipedCloak.render(scale);
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
         GL11.glPopMatrix();
     }
@@ -385,8 +379,13 @@ public class PlayerAetherRenderer {
         } else if (gloves != ItemsAether.phoenix_gloves) {
             GL11.glColor3f(((colour >> 16) & 0xff) / 255F, ((colour >> 8) & 0xff) / 255F, (colour & 0xff) / 255F);
         }
+        // As big as a chestplate's sleeves: drawn over them
+        GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL);
+        GL11.glPolygonOffset(-1.0F, -10.0F);
         modelMisc.bipedLeftArm.render(scale);
         modelMisc.bipedRightArm.render(scale);
+        GL11.glPolygonOffset(0.0F, 0.0F);
+        GL11.glDisable(GL11.GL_POLYGON_OFFSET_FILL);
         GL11.glColor3f(1.0F, 1.0F, 1.0F);
     }
 
@@ -408,7 +407,10 @@ public class PlayerAetherRenderer {
             player.hurtResistantTime > 0 ? 0.5F : 1.0F,
             player.hurtResistantTime > 0 ? 0.5F : 1.0F,
             1.0F);
+        // See-through, and drawn before the wings, boots and see-through skin layers: writing depth, it hid them
+        GL11.glDepthMask(false);
         modelGlow.render(player, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
+        GL11.glDepthMask(true);
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
         GL11.glDisable(GL11.GL_BLEND);
         GL11.glPopMatrix();

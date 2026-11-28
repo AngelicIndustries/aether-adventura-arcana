@@ -56,6 +56,12 @@ public class EntityParachute extends Entity implements IEntityAdditionalSpawnDat
             return;
         }
 
+        // It follows its rider by reference, not by mounting, so it kept steering a dead player or one in another world
+        if (this.ridingPlayer.isDead || this.ridingPlayer.worldObj != this.worldObj) {
+            this.die();
+            return;
+        }
+
         if (this.posY < 0) {
         	this.setDead();
         	return;

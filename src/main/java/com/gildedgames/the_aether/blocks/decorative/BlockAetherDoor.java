@@ -6,6 +6,7 @@ import net.minecraft.block.BlockDoor;
 import net.minecraft.block.material.Material;
 import net.minecraft.item.Item;
 import net.minecraft.world.World;
+import com.gildedgames.the_aether.Aether;
 import com.gildedgames.the_aether.items.ItemsAether;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -30,6 +31,13 @@ public class BlockAetherDoor extends BlockDoor {
     @SideOnly(Side.CLIENT)
     public Item getItem(World p_149694_1_, int p_149694_2_, int p_149694_3_, int p_149694_4_) {
         return this.doorItem != null ? this.doorItem : ItemsAether.skyroot_door_item;
+    }
+
+    // The block's own item (shown by WAILA) drew the door's lower half: draw the door item's icon, as vanilla's do
+    @Override
+    @SideOnly(Side.CLIENT)
+    public String getItemIconName() {
+        return Aether.findII("Skyroot Door");
     }
 
     public void onNeighborBlockChange(World world, int x, int y, int z, Block block) {

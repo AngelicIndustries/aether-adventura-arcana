@@ -32,6 +32,7 @@ public class AetherLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader
 		// mixins are resolved according to "package" property in mixins.the_aether.early.json
 		mixins.add("minecraft.MixinRenderPlayer_AetherGloves");
 		mixins.add("minecraft.MixinEntityRenderer_ExtendedReach");
+		mixins.add("minecraft.AccessorEntityLivingBase_Jumping");
 
 		return mixins;
 	}
