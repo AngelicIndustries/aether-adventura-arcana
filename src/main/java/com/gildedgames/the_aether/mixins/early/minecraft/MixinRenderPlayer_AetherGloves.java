@@ -15,6 +15,7 @@ import com.gildedgames.the_aether.player.PlayerAether;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.ModelBox;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.entity.player.EntityPlayer;
@@ -34,7 +35,15 @@ public class MixinRenderPlayer_AetherGloves {
 	private ModelBiped modelBipedMain;
 
 	@Unique
-	private final ModelBiped aether$gloveModel = new ModelBiped(0.4F);
+	private final ModelBiped aether$gloveModel = aether$gloveModel();
+
+	/** The glove's arm, with its box at the origin, to be placed over the player's arm. */
+	@Unique
+	private static ModelBiped aether$gloveModel() {
+		ModelBiped model = new ModelBiped(0.4F);
+		model.bipedRightArm.setRotationPoint(0.0F, 0.0F, 0.0F);
+		return model;
+	}
 
 	@Inject(method = "renderFirstPersonArm", at = @At(value = "TAIL")) // inject at end of method
 	private void aether$renderGloves(EntityPlayer ep, CallbackInfo ci) {
@@ -62,16 +71,22 @@ public class MixinRenderPlayer_AetherGloves {
 			// On a model of its own: the player model can be another mod's, with other texture coordinates
 			// (64x64 skins), and the glove goes over the skin's sleeve
 			ModelRenderer arm = this.modelBipedMain.bipedRightArm;
-			ModelRenderer glove = this.aether$gloveModel.bipedRightArm;
-			glove.setRotationPoint(arm.rotationPointX, arm.rotationPointY, arm.rotationPointZ);
-			glove.rotateAngleX = arm.rotateAngleX;
-			glove.rotateAngleY = arm.rotateAngleY;
-			glove.rotateAngleZ = arm.rotateAngleZ;
+			GL11.glPushMatrix();
+			GL11.glTranslatef(arm.offsetX, arm.offsetY, arm.offsetZ);
+			arm.postRender(0.0625F);
+			if (!arm.cubeList.isEmpty()) {
+				// Fitted to the arm's box, which is three pixels wide on slim skins
+				ModelBox box = (ModelBox) arm.cubeList.get(0);
+				GL11.glTranslatef(box.posX1 * 0.0625F, box.posY1 * 0.0625F, box.posZ1 * 0.0625F);
+				GL11.glScalef((box.posX2 - box.posX1) / 4.0F, (box.posY2 - box.posY1) / 12.0F, (box.posZ2 - box.posZ1) / 4.0F);
+				GL11.glTranslatef(3.0F * 0.0625F, 2.0F * 0.0625F, 2.0F * 0.0625F);
+			}
 			GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL);
 			GL11.glPolygonOffset(-1.0F, -10.0F);
-			glove.render(0.0625F);
+			this.aether$gloveModel.bipedRightArm.render(0.0625F);
 			GL11.glPolygonOffset(0.0F, 0.0F);
 			GL11.glDisable(GL11.GL_POLYGON_OFFSET_FILL);
+			GL11.glPopMatrix();
 
 			GL11.glDisable(GL11.GL_BLEND);
 			GL11.glColor3f(1.0F, 1.0F, 1.0F);

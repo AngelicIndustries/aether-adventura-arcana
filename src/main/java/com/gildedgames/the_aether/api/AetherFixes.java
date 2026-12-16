@@ -11,6 +11,7 @@ package com.gildedgames.the_aether.api;
  * <li>The Skyroot Door block's item draws the door item's icon.
  * <li>The cape is drawn without renderCloak.
  * <li>Gloves keep their size and are drawn over sleeves.
+ * <li>First-person gloves are fitted to the arm, slim ones too, so they cover the sleeve as in the world.
  * <li>The shield writes no depth.
  * <li>Agility boot wings are placed with the body, not turned with the head.
  * </ul>
