@@ -3,6 +3,7 @@ package com.gildedgames.the_aether.mixins.early.minecraft;
 import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -14,6 +15,7 @@ import com.gildedgames.the_aether.player.PlayerAether;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelBiped;
+import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -30,6 +32,9 @@ public class MixinRenderPlayer_AetherGloves {
 
 	@Shadow
 	private ModelBiped modelBipedMain;
+
+	@Unique
+	private final ModelBiped aether$gloveModel = new ModelBiped(0.4F);
 
 	@Inject(method = "renderFirstPersonArm", at = @At(value = "TAIL")) // inject at end of method
 	private void aether$renderGloves(EntityPlayer ep, CallbackInfo ci) {
@@ -54,9 +59,19 @@ public class MixinRenderPlayer_AetherGloves {
 
 			GL11.glEnable(GL11.GL_BLEND);
 
-			this.modelBipedMain.onGround = 0.0F;
-			this.modelBipedMain.setRotationAngles(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0625F, ep);
-			this.modelBipedMain.bipedRightArm.render(0.0625F);
+			// On a model of its own: the player model can be another mod's, with other texture coordinates
+			// (64x64 skins), and the glove goes over the skin's sleeve
+			ModelRenderer arm = this.modelBipedMain.bipedRightArm;
+			ModelRenderer glove = this.aether$gloveModel.bipedRightArm;
+			glove.setRotationPoint(arm.rotationPointX, arm.rotationPointY, arm.rotationPointZ);
+			glove.rotateAngleX = arm.rotateAngleX;
+			glove.rotateAngleY = arm.rotateAngleY;
+			glove.rotateAngleZ = arm.rotateAngleZ;
+			GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL);
+			GL11.glPolygonOffset(-1.0F, -10.0F);
+			glove.render(0.0625F);
+			GL11.glPolygonOffset(0.0F, 0.0F);
+			GL11.glDisable(GL11.GL_POLYGON_OFFSET_FILL);
 
 			GL11.glDisable(GL11.GL_BLEND);
 			GL11.glColor3f(1.0F, 1.0F, 1.0F);
